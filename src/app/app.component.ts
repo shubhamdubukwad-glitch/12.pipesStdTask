@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Iplayers } from './model/playerInter';
+import { playerArr } from './const/playersdata';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,12 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = '12.pipesStdTask';
+  searchValue: string = 'ind'
+  playerArr: Array<Iplayers> = playerArr
+
+  onSearch(eve: Event) {
+    let val = (eve.target as HTMLInputElement).value.toLocaleLowerCase()
+    this.searchValue=val
+  }
+
 }
